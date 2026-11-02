@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Fastmail Remap Keys
 // @description     Remap Fastmail keyboard shortcuts
-// @version         5
+// @version         6
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -22,7 +22,7 @@
         'd': ['#'],   // Delete. Fastmail supports this already with key `d`, but the shortcut does not work for Drafts or Spam. If i use `#`, it works as delete `¯\_(ツ)_/¯`
         '[': ['`'], // toggle left sidebar with [
         ']': ['Ctrl-I'], // toggle right sidebar with ]
-        'e': ['y'], // Archive
+        'e': ['h'], // Archive (Remove Inbox label. In Fastmail `Archive` means remove CURRENT label, which is different from Gmail's Archival)
         // The g prefix delays Fastmail's own `g` (go to folder) until the timeout or the next key.
         'g i': () => goTo('/mail/Inbox/'),
         'g c': () => goTo('/calendar/'),
