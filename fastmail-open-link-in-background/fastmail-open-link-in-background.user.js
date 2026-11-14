@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name            Fastmail Open link in Background
-// @description     In configured Fastmail labels, press `b` to open a link from the open email in a background tab
-// @version         2
+// @name            Fastmail Open Link in Background
+// @description     In Fastmail, press `b` to open a link in a background tab
+// @version         3
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -24,22 +24,21 @@
  */
 (() => {
     /**
-     * Label path -> text of the link to open from the email body.
-     * The trailing `/` in the path matters because i want to match `/mail/Youtube/` but not match `/mail/Youtube-Music/`.
+     * Link text -> host the link must point to.
+     * Subdomains match too: `bandcamp.com` matches `*.bandcamp.com`.
      */
-    const LABEL_PATH_TO_LINK_TEXT = {
-        '/mail/Youtube/': 'View on Web',
-        '/mail/Youtube-Music/': 'View on Web',
+    const LINK_TEXT_TO_HOST = {
+        'View on Web': 'youtube.com', // Inoreader emails
+        'check it out here': 'bandcamp.com', // Bandcamp new release emails
     };
 
     const isTyping = (e) => e.isComposing || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.nodeName) || e.target.isContentEditable;
 
-    /**
-     * The open email's body is part of the Fastmail page (no iframe): `#conversation .v-MessageCard .v-Message-body`.
-     * The last match wins, in case a thread shows more than 1 message.
-     */
-    const findLink = (linkText) => [...document.querySelectorAll('#conversation .v-Message-body a[href]')]
-        .filter((a) => a.textContent.trim() === linkText)
+    const findLink = () => [...document.querySelectorAll('#conversation .v-Message-body a[href]')]
+        .filter((a) => {
+            const host = LINK_TEXT_TO_HOST[a.textContent.trim()];
+            return host && (a.hostname === host || a.hostname.endsWith('.' + host));
+        })
         .at(-1);
 
     const openInBackground = (link) => {
@@ -53,11 +52,8 @@
     };
 
     window.addEventListener('keydown', (e) => {
-        if (!e.isTrusted || isTyping(e) || e.key !== 'b' || e.ctrlKey || e.altKey || e.metaKey) return;
-        const labelPath = Object.keys(LABEL_PATH_TO_LINK_TEXT).find((path) => location.pathname.startsWith(path));
-        if (!labelPath) return;
-
-        const link = findLink(LABEL_PATH_TO_LINK_TEXT[labelPath]);
+        if (!e.isTrusted || e.repeat || isTyping(e) || e.key !== 'b' || e.ctrlKey || e.altKey || e.metaKey) return;
+        const link = findLink();
         if (!link) return;
 
         e.preventDefault();
