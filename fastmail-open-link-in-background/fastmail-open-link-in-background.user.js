@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Fastmail Open link in Background
 // @description     In configured Fastmail labels, press `b` to open a link from the open email in a background tab
-// @version         1
+// @version         2
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -9,7 +9,7 @@
 // @run-at          document-start
 // @inject-into     content
 // @grant           none
-// @downloadURL     https://github.com/TheBestPessimist/UserScripts/raw/master/fastmail-open-link-in-background/fastmail-open-link-in-background.user.js
+// @downloadURL     https://git.tbp.land/UserScripts/raw/master/fastmail-open-link-in-background/fastmail-open-link-in-background.user.js
 // ==/UserScript==
 
 /**
@@ -17,17 +17,19 @@
  *
  * Chromium turns a fake Ctrl+click from page JS into a foreground tab, because the real key press (`b`) has no Ctrl.
  * Events created in an extension's isolated world are exempt from that rule, so `@inject-into content` is required: it makes Violentmonkey run this script in an isolated world.
- * See `NavigationPolicyFromEvent` in https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/loader/navigation_policy.cc
- *
- * Firefox accepts the fake Ctrl+click as long as the user pressed a key just before it, and opens the tab in the background or foreground based on `browser.tabs.loadInBackground`.
+ * See
+ * - https://violentmonkey.github.io/posts/inject-into-context/
+ * - https://violentmonkey.github.io/api/metadata-block/#inject-into
+ * - `NavigationPolicyFromEvent` in https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/loader/navigation_policy.cc
  */
 (() => {
     /**
      * Label path -> text of the link to open from the email body.
-     * The trailing `/` in the path matters: `/mail/Youtube/` must not match `/mail/Youtube-Music/`.
+     * The trailing `/` in the path matters because i want to match `/mail/Youtube/` but not match `/mail/Youtube-Music/`.
      */
     const LABEL_PATH_TO_LINK_TEXT = {
         '/mail/Youtube/': 'View on Web',
+        '/mail/Youtube-Music/': 'View on Web',
     };
 
     const isTyping = (e) => e.isComposing || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.nodeName) || e.target.isContentEditable;
