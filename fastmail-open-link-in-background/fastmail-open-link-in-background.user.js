@@ -42,25 +42,14 @@
         .filter((a) => a.textContent.trim() === linkText)
         .at(-1);
 
-    /**
-     * Clicks a new link instead of the one in the email, so Fastmail's own click handling for links inside emails does not interfere.
-     * The link must be in the document: Firefox handles the Ctrl+click in a listener on the window, which a detached element's events never reach.
-     */
-    const openInBackground = (url) => {
-        const a = document.createElement('a');
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.style.display = 'none';
-        document.documentElement.append(a);
-        a.dispatchEvent(new MouseEvent('click', {
+    const openInBackground = (link) => {
+        link.dispatchEvent(new MouseEvent('click', {
             bubbles: true,
             cancelable: true,
             view: window,
             ctrlKey: !navigator.platform.startsWith('Mac'),
             metaKey: navigator.platform.startsWith('Mac'),
         }));
-        a.remove();
     };
 
     window.addEventListener('keydown', (e) => {
@@ -73,6 +62,6 @@
 
         e.preventDefault();
         e.stopImmediatePropagation();
-        openInBackground(link.href);
+        openInBackground(link);
     }, true);
 })();
