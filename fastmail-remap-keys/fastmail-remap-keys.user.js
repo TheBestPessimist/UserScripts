@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Fastmail Remap Keys
 // @description     Remap Fastmail keyboard shortcuts
-// @version         6
+// @version         7
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -15,7 +15,7 @@
     /**
      * What you press -> what Fastmail receives.
      * Left side: space-separated sequence of keys, using `event.key` names ("a", "G" = Shift+g, "*", "Enter") with optional "Ctrl-", "Alt-", "Meta-" prefixes.
-     * Right side: Fastmail keys to replay, or a function to run instead.
+     * Right side: Fastmail keys to replay, or a function to run instead. `[]` disables the key in Fastmail.
      */
     const MAP = {
         'a': ['*', 'a'],   // select all (Fastmail: * then a). Replaces reply-all.
@@ -31,6 +31,10 @@
         '1': () => goTo('/mail/Inbox/'),
         '2': () => goTo('/mail/Youtube/'),
         '3': () => goTo('/calendar/'),
+
+        // Used by the `fastmail-open-link-in-background` script. When that script finds no link, the key does nothing instead of snooze/move.
+        'b': [],
+        'v': [],
     };
 
     /**
@@ -93,7 +97,11 @@
         keys.forEach(send);
     };
 
-    window.addEventListener('keydown', (e) => {
+    /**
+     * `document` capture phase, not `window`: listeners of other userscripts on `window` capture (e.g. `fastmail-open-link-in-background`) run first and can stop the event.
+     * Fastmail listens on `document` in the bubble phase, so it still runs after this listener.
+     */
+    document.addEventListener('keydown', (e) => {
         // Our own replayed events are untrusted and must reach Fastmail untouched.
         if (!e.isTrusted || isTyping(e) || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
 
