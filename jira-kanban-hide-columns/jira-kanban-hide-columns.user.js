@@ -1,10 +1,12 @@
 // ==UserScript==
-// @name        Jira Kanban: hide columns
-// @namespace   janik.jira
-// @match       *://*/secure/RapidBoard.jspa*
-// @grant       none
-// @version     1.5
-// @description 1. Adds one toggle per board column to the Quick Filters bar. Highlighted = hidden. Saved per board. 2. Flagged issues do not count towards column counts or max limits.
+// @name            Jira Kanban Hide Columns
+// @description     1. Adds one toggle per board column to the Quick Filters bar. Highlighted = hidden. Saved per board. 2. Flagged issues do not count towards column counts or max limits.
+// @version         1.5
+// @author          TheBestPessimist
+// @namespace       https://git.tbp.land/
+// @match           *://*/secure/RapidBoard.jspa*
+// @grant           none
+// @downloadURL     https://github.com/TheBestPessimist/UserScripts/raw/master/jira-kanban-hide-columns/jira-kanban-hide-columns.user.js
 // ==/UserScript==
 
 // Column names that get a button. Empty = all columns.
