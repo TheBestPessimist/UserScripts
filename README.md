@@ -19,4 +19,5 @@ View more information about a particular script by clicking on its name.
 | Fastmail Remap Keys            |     [Info](fastmail-remap-keys/)        |             [Install](../../raw/master/fastmail-remap-keys/fastmail-remap-keys.user.js)             |
 | Fastmail Open link in Background | [Info](fastmail-open-link-in-background/) | [Install](../../raw/master/fastmail-open-link-in-background/fastmail-open-link-in-background.user.js) |
 | Jira Kanban Hide Columns       |   [Info](jira-kanban-hide-columns/)     |        [Install](../../raw/master/jira-kanban-hide-columns/jira-kanban-hide-columns.user.js)        |
+| Youtube Close Chat Replay and Send Feedback | [Info](youtube-close-chat-replay-and-send-feedback/) | [Install](../../raw/master/youtube-close-chat-replay-and-send-feedback/youtube-close-chat-replay-and-send-feedback.user.js) |
 | Microshitsoft Feces - USE THE FUCKING WEB APP STOP NAGGINNG ME | [Info](microshitsoft-feces-use-the-fucking-web-app-stop-nagginng-me/) | [Install](../../raw/master/microshitsoft-feces-use-the-fucking-web-app-stop-nagginng-me/microshitsoft-feces-use-the-fucking-web-app-stop-nagginng-me.user.js) |
