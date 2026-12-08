@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Video Playback Speed
 // @description     Change video playback speed with keys `[`, `]`, `\`
-// @version         1.0.10
+// @version         11
 // @author          TheBestPessimist
 // @run-at          document-end
 // @namespace       https://git.tbp.land/
