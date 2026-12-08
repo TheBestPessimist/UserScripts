@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            Video Playback Speed
 // @description     Change video playback speed with keys `[`, `]`, `\`
-// @version         1.0.8
+// @version         1.0.9
 // @author          TheBestPessimist
 // @run-at          document-end
 // @namespace       https://git.tbp.land/
@@ -77,12 +77,21 @@ function displayMessageOverElement(element, message) {
     // Create a new div for the message
     const messageDiv = document.createElement('div');
     messageDiv.textContent = message;
+    /**
+     * In fullscreen, the browser renders only the fullscreen element (the `<video>` itself when the user clicks the native fullscreen button), so a div appended to `body` is not visible.
+     * A popover is rendered in the top layer, above the fullscreen element, so we show the message as a popover.
+     */
+    messageDiv.popover = 'manual';
 
     // Style the message div
     Object.assign(messageDiv.style, {
-        position: 'absolute',
-        top: `${rect.top + window.scrollY + 10}px`,
-        left: `${rect.left + window.scrollX + 10}px`,
+        position: 'fixed',
+        inset: 'auto',
+        margin: '0',
+        border: 'none',
+        color: 'inherit',
+        top: `${rect.top + 10}px`,
+        left: `${rect.left + 10}px`,
         backgroundColor: 'orange',
         // color: 'black',
         'font-size': '20px',
@@ -102,6 +111,7 @@ function displayMessageOverElement(element, message) {
 
     // Append the message to the document body
     document.body.appendChild(messageDiv);
+    messageDiv.showPopover();
     currentMessageDiv = messageDiv; // Set the current message
 
     // Automatically remove the message after some time
