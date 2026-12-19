@@ -21,3 +21,4 @@ View more information about a particular script by clicking on its name.
 | Jira Kanban Hide Columns       |   [Info](jira-kanban-hide-columns/)     |        [Install](../../raw/master/jira-kanban-hide-columns/jira-kanban-hide-columns.user.js)        |
 | Youtube Close Chat Replay and Send Feedback | [Info](youtube-close-chat-replay-and-send-feedback/) | [Install](../../raw/master/youtube-close-chat-replay-and-send-feedback/youtube-close-chat-replay-and-send-feedback.user.js) |
 | Microshitsoft Feces - USE THE FUCKING WEB APP STOP NAGGINNG ME | [Info](microshitsoft-feces-use-the-fucking-web-app-stop-nagginng-me/) | [Install](../../raw/master/microshitsoft-feces-use-the-fucking-web-app-stop-nagginng-me/microshitsoft-feces-use-the-fucking-web-app-stop-nagginng-me.user.js) |
+| Inoreader Remove Feeds From List | [Info](inoreader-remove-feeds-from-list/) | [Install](../../raw/master/inoreader-remove-feeds-from-list/inoreader-remove-feeds-from-list.user.js) |
