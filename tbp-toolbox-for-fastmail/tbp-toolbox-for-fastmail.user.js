@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            TBP Toolbox for Fastmail
 // @description     Everything and the kitchen-sink for Fastmail
-// @version         11
+// @version         12
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -15,6 +15,7 @@
     hotkeysAndKeyboardShortcuts();
     makeDeleteButtonRed();
     makeSnoozeAndMoveToButtonsPink();
+    showSnoozeAndMoveToButtonsAfterMoreButton();
 
     function hotkeysAndKeyboardShortcuts() {
         /**
@@ -149,20 +150,39 @@
         setToolbarButtonBackground('.s-snooze, .s-move-to', '255 20 170');
     }
 
+    /**
+     * We use CSS `order` and do not move the DOM nodes, because Fastmail redraws the toolbar based on the DOM order of its children.
+     * `.v-Toolbar-flex` is the empty space between the left buttons and the right buttons. It and the right buttons need the highest `order` to stay on the right.
+     */
+    function showSnoozeAndMoveToButtonsAfterMoreButton() {
+        addCss(`
+        .v-Toolbar > :is(.s-snooze, .s-move-to),
+        .v-Toolbar > .v-Toolbar-divider:has(+ :is(.s-snooze, .s-move-to)) {
+            order: 1;
+        }
+        .v-Toolbar > .v-Toolbar-flex,
+        .v-Toolbar > .v-Toolbar-flex ~ * {
+            order: 2;
+        }
+    `);
+    }
+
     function setToolbarButtonBackground(buttonSelector, rgb) {
         // `!important` because Fastmail's own button selectors are more specific.
-        const CSS = `
+        addCss(`
         .v-Toolbar > :is(${buttonSelector}):not(:disabled, .is-disabled) {
             background: rgb(${rgb} / 20%) !important;
         }
         .v-Toolbar > :is(${buttonSelector}):not(:disabled, .is-disabled):is(:hover, :active, .is-active) {
             background: rgb(${rgb} / 35%) !important;
         }
-    `;
+    `);
+    }
 
+    function addCss(css) {
         // `adoptedStyleSheets` and not a `<style>` element, because `document.head` may not exist yet at `document-start`.
         const styleSheet = new CSSStyleSheet();
-        styleSheet.replaceSync(CSS);
+        styleSheet.replaceSync(css);
         document.adoptedStyleSheets.push(styleSheet);
     }
 
