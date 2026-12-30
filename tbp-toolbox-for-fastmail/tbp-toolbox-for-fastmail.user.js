@@ -1,14 +1,14 @@
 // ==UserScript==
-// @name            Fastmail Remap Keys
-// @description     Remap Fastmail keyboard shortcuts
-// @version         8
+// @name            TBP Toolbox for Fastmail
+// @description     Everything and the kitchen-sink for Fastmail
+// @version         9
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
 // @match           https://app.beta.fastmail.com/*
 // @run-at          document-start
 // @grant           none
-// @downloadURL     https://github.com/TheBestPessimist/UserScripts/raw/master/fastmail-remap-keys/fastmail-remap-keys.user.js
+// @downloadURL     https://github.com/TheBestPessimist/UserScripts/raw/master/tbp-toolbox-for-fastmail/tbp-toolbox-for-fastmail.user.js
 // ==/UserScript==
 
 (() => {
