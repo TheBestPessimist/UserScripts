@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name            TBP Toolbox for Fastmail
 // @description     Everything and the kitchen-sink for Fastmail
-// @version         12
+// @version         13
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
 // @match           https://app.beta.fastmail.com/*
 // @run-at          document-start
-// @grant           none
+// @grant           GM_openInTab
 // @downloadURL     https://github.com/TheBestPessimist/UserScripts/raw/master/tbp-toolbox-for-fastmail/tbp-toolbox-for-fastmail.user.js
 // ==/UserScript==
 
@@ -39,10 +39,41 @@
             '2': () => goTo('/mail/Youtube/'),
             '3': () => goTo('/calendar/'),
 
-            // Used by the `fastmail-open-link-in-background` script. When that script finds no link, the key does nothing instead of snooze/move.
-            'b': [],
-            'v': [],
+            // When the open conversation has no link from LINK_TEXT_TO_HOST, `b`, `v` and `c` do nothing instead of snooze/move/compose.
+            'b': () => openEmailLinkInNewTab({active: false}),
+            'v': () => openEmailLinkInNewTab({active: true}),
+            'c': () => openEmailLinkInNewTab({active: true}) && send('#'), // Open the link and delete the conversation.
         };
+
+        /**
+         * Returns whether the open conversation has a link to open.
+         *
+         * We use `GM_openInTab` and not a fake Ctrl+click, because Chromium opens a fake Ctrl+click from page JS in a foreground tab.
+         */
+        function openEmailLinkInNewTab({active}) {
+            function findEmailLink() {
+                /**
+                 * Link text -> host the link must point to.
+                 * Subdomains match too: `bandcamp.com` matches `*.bandcamp.com`.
+                 */
+                const LINK_TEXT_TO_HOST = {
+                    'View on Web': 'youtube.com', // Inoreader emails
+                    'check it out here': 'bandcamp.com', // Bandcamp new release emails
+                };
+
+                return [...document.querySelectorAll('#conversation .v-Message-body a[href]')]
+                    .filter((a) => {
+                        const host = LINK_TEXT_TO_HOST[a.textContent.trim()];
+                        return host && (a.hostname === host || a.hostname.endsWith('.' + host));
+                    })
+                    .at(-1);
+            }
+
+            const link = findEmailLink();
+            if (!link) return false;
+            GM_openInTab(link.href, {active});
+            return true;
+        }
 
         /**
          * Opens a Fastmail URL without reloading the page: Fastmail's router listens to `popstate` and routes to the current `location.href`.
@@ -111,8 +142,7 @@
         };
 
         /**
-         * `document` capture phase, not `window`: listeners of other userscripts on `window` capture (e.g. `fastmail-open-link-in-background`) run first and can stop the event.
-         * Fastmail listens on `document` in the bubble phase, so it still runs after this listener.
+         * We listen in the capture phase, because Fastmail listens on `document` in the bubble phase and this listener must run first.
          */
         document.addEventListener('keydown', (e) => {
             // Our own replayed events are untrusted and must reach Fastmail untouched.
@@ -128,6 +158,8 @@
                 swallow();
                 clearTimeout(timer);
                 pending = [];
+                // Holding a key must not run a function again. Otherwise holding `c` would open and delete one conversation after another.
+                if (e.repeat && typeof MAP[seq] === 'function') return;
                 play(MAP[seq]);
             } else if (Object.keys(MAP).some((s) => s.startsWith(seq + ' '))) {
                 swallow();
