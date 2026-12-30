@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            TBP Toolbox for Fastmail
 // @description     Everything and the kitchen-sink for Fastmail
-// @version         10
+// @version         11
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -14,6 +14,7 @@
 (() => {
     hotkeysAndKeyboardShortcuts();
     makeDeleteButtonRed();
+    makeSnoozeAndMoveToButtonsPink();
 
     function hotkeysAndKeyboardShortcuts() {
         /**
@@ -141,13 +142,21 @@
     }
 
     function makeDeleteButtonRed() {
+        setToolbarButtonBackground('.s-delete', '220 38 38');
+    }
+
+    function makeSnoozeAndMoveToButtonsPink() {
+        setToolbarButtonBackground('.s-snooze, .s-move-to', '255 20 170');
+    }
+
+    function setToolbarButtonBackground(buttonSelector, rgb) {
         // `!important` because Fastmail's own button selectors are more specific.
         const CSS = `
-        .v-Toolbar > .s-delete:not(:disabled, .is-disabled) {
-            background: rgb(220 38 38 / 20%) !important;
+        .v-Toolbar > :is(${buttonSelector}):not(:disabled, .is-disabled) {
+            background: rgb(${rgb} / 20%) !important;
         }
-        .v-Toolbar > .s-delete:not(:disabled, .is-disabled):is(:hover, :active, .is-active) {
-            background: rgb(220 38 38 / 35%) !important;
+        .v-Toolbar > :is(${buttonSelector}):not(:disabled, .is-disabled):is(:hover, :active, .is-active) {
+            background: rgb(${rgb} / 35%) !important;
         }
     `;
 
