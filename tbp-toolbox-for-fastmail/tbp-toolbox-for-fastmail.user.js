@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            TBP Toolbox for Fastmail
 // @description     Everything and the kitchen-sink for Fastmail
-// @version         9
+// @version         10
 // @author          TheBestPessimist
 // @namespace       https://git.tbp.land/
 // @match           https://app.fastmail.com/*
@@ -127,4 +127,19 @@
             flush();
         }
     }, true);
+
+    // `!important` because Fastmail's own button selectors are more specific.
+    const CSS = `
+        .v-Toolbar > .s-delete:not(:disabled, .is-disabled) {
+            background: rgb(220 38 38 / 20%) !important;
+        }
+        .v-Toolbar > .s-delete:not(:disabled, .is-disabled):is(:hover, :active, .is-active) {
+            background: rgb(220 38 38 / 35%) !important;
+        }
+    `;
+
+    // `adoptedStyleSheets` and not a `<style>` element, because `document.head` may not exist yet at `document-start`.
+    const styleSheet = new CSSStyleSheet();
+    styleSheet.replaceSync(CSS);
+    document.adoptedStyleSheets.push(styleSheet);
 })();
